@@ -4,9 +4,6 @@ window.SITE = {
   email: "sashaacreatives@gmail.com",
   facebook: "https://www.facebook.com/share/18Vfbof2Xj/?mibextid=wwXIfr",
   discord: "sashasoftgirl",
-
-  // Message Us form: messages are delivered straight to the email below (no app password needed).
-  // The first message triggers a one-time activation email from FormSubmit to this address.
   formEndpoint: "https://formsubmit.co/ajax/sashaacreatives@gmail.com",
 
   categories: [
@@ -64,13 +61,9 @@ window.SITE = {
       note: "Ready-made layouts you can personalize.",
       soon: true,
       images: [
-        // Template pictures will be added here later, for example:
-        // { src: "images/portfolio/templates/template-01.webp", w: 1200, h: 1200 },
       ]
     }
   ],
-  // Successful commissions: these show the same works as the Logos and Posters portfolio.
-  // To change them later, edit the two lists below.
   commissions: [
     {
       name: "Logos",
