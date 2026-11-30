@@ -153,7 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#prepList").innerHTML = DATA.prepare.map(t => `<li>${CHECK}<span>${esc(t)}</span></li>`).join("");
   $("#steps").innerHTML = DATA.process.map((s, i) => `<li><div class="num">${i + 1}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join("");
 
-  /* ---------- Message Us popup (delivered straight to email) ---------- */
   const modal = $("#msgModal"), form = $("#msgForm"), status = $("#msgStatus"), sendBtn = $("#msgSend"), done = $("#msgDone");
   $("#mType").innerHTML = '<option value="">Choose a type of work</option>' +
     cats.map(c => `<option>${esc(c.title)}</option>`).join("") + "<option>Others</option>";
@@ -213,7 +212,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* ---------- Owner access: click the logo 5 times ---------- */
   (() => {
     let n = 0, timer = null;
     $("#brandLogo").addEventListener("click", e => {
@@ -223,7 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   })();
 
-  /* ---------- Clean address bar: scroll to sections without adding #something to the URL ---------- */
   const cleanUrl = () => { try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {} };
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
@@ -235,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (target.id === "home") scrollTo({ top: 0, behavior }); else target.scrollIntoView({ behavior, block: "start" });
     cleanUrl();
   });
-  if (location.hash) {                      // someone opened a link that already has a #section
+  if (location.hash) {                      
     const t = document.getElementById(location.hash.slice(1));
     if (t) setTimeout(() => { t.scrollIntoView(); cleanUrl(); }, 50); else cleanUrl();
   }
