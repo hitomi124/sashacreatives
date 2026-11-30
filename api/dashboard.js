@@ -1,4 +1,3 @@
-// Serves the owner dashboard ONLY to a signed-in owner (the page file is not public).
 const fs = require("fs");
 const path = require("path");
 const session = require("./_lib/session");
