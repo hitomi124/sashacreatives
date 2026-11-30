@@ -1,5 +1,3 @@
-/* Owner sign-in (front end). All checking, lockout and logging now happen on the server in /api.
-   Nothing secret lives in this file any more. */
 window.SCAuth = (() => {
   const json = async (url, opts = {}) => {
     if (location.protocol === "file:")
