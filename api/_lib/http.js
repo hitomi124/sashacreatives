@@ -9,14 +9,12 @@ function json(res, status, data, headers = {}) {
   res.end(JSON.stringify(data));
 }
 
-/** Returns false (and answers 405) when the method is wrong. */
 function method(req, res, m) {
   if (req.method === m) return true;
   json(res, 405, { ok: false, message: "Method not allowed." }, { Allow: m });
   return false;
 }
 
-/** Cross-site POSTs always carry an Origin header; refuse any that is not this site. */
 function sameOrigin(req, res) {
   const origin = req.headers.origin;
   if (!origin) return true;
@@ -44,7 +42,6 @@ async function readJson(req, res, max = 4096) {
   return null;
 }
 
-/** Vercel sets x-real-ip / x-forwarded-for itself, so visitors cannot fake them. */
 function clientIp(req) {
   const ip = (req.headers["x-real-ip"] || String(req.headers["x-forwarded-for"] || "").split(",")[0] || req.socket?.remoteAddress || "").trim();
   return ip || "0.0.0.0";
