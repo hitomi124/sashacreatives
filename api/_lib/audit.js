@@ -1,4 +1,3 @@
-// Login-activity audit log, stored in Redis (newest first). Passwords are never recorded.
 const { cmd } = require("./redis");
 const cfg = require("./config");
 
@@ -14,7 +13,7 @@ async function write(req, event, username, ip, detail = "") {
   };
   try {
     await require("./redis").pipeline([["LPUSH", KEY, JSON.stringify(entry)], ["LTRIM", KEY, 0, cfg.auditMaxEntries - 1]]);
-  } catch (e) { console.error("audit write failed:", e.message); }   // never block sign-in because of logging
+  } catch (e) { console.error("audit write failed:", e.message); }  
 }
 
 async function recent(limit = 200) {
