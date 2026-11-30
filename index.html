@@ -16,18 +16,18 @@
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="home" class="logo" aria-label="Sasha Creatives home">
+    <a href="#home" class="logo" aria-label="Sasha Creatives home">
       <img src="images/brand/mark.webp" alt="" width="46" height="34">
       <span>Sasha Creatives</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
-        <li><a href="home" data-target="home">Home</a></li>
-        <li><a href="about" data-target="about">About Us</a></li>
-        <li><a href="pricing" data-target="pricing">Pricing</a></li>
-        <li><a href="commission" data-target="commission">Commission</a></li>
-        <li><a href="contact" data-target="contact">Contact Us</a></li>
+        <li><a href="#home" data-target="home">Home</a></li>
+        <li><a href="#about" data-target="about">About Us</a></li>
+        <li><a href="#pricing" data-target="pricing">Pricing</a></li>
+        <li><a href="#commission" data-target="commission">Commission</a></li>
+        <li><a href="#contact" data-target="contact">Contact Us</a></li>
       </ul>
     </nav>
   </div>
@@ -140,7 +140,7 @@
     <ol class="steps" id="steps"></ol>
 
     <div class="comm-cta">
-      <a class="btn btn-primary" href="contact">Message Us
+      <a class="btn btn-primary" href="#contact">Message Us
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <small>This site is for information only. Orders and payments are arranged directly with the designer.</small>
@@ -155,7 +155,7 @@
         <p>This is where you can get in touch with us about potential projects or collaborations.</p>
         <div class="contact-actions">
           <a class="btn btn-primary" id="emailBtn" href="#">Message Us</a>
-          <a class="btn btn-outline-light" href="commission">Commission Info</a>
+          <a class="btn btn-outline-light" href="#commission">Commission Info</a>
         </div>
       </div>
       <div class="socials" id="socials"></div>
@@ -164,26 +164,24 @@
 </section>
 
 </main>
-<div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Gallery" hidden>
-  <div class="g-panel">
-    <div class="g-head">
-      <h3 id="gTitle"></h3>
-      <button class="g-back" id="gBack" type="button" hidden>Back to all</button>
-      <button class="g-close" id="gClose" type="button" aria-label="Close gallery">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div class="g-body">
-      <div class="g-grid" id="gGrid"></div>
-      <div class="g-single" id="gSingle" hidden>
-        <button class="g-nav g-prev" id="gPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <img id="gImg" alt="">
-        <button class="g-nav g-next" id="gNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-        <span class="g-count" id="gCount"></span>
-      </div>
+<dialog id="gallery" aria-label="Gallery">
+  <div class="g-head">
+    <h3 id="gTitle"></h3>
+    <button class="g-back" id="gBack" hidden>Back to all</button>
+    <button class="g-close" id="gClose" aria-label="Close gallery">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="g-body">
+    <div class="g-grid" id="gGrid"></div>
+    <div class="g-single" id="gSingle" hidden>
+      <button class="g-nav g-prev" id="gPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <img id="gImg" alt="">
+      <button class="g-nav g-next" id="gNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="g-count" id="gCount"></span>
     </div>
   </div>
-</div>
+</dialog>
 
 
 
