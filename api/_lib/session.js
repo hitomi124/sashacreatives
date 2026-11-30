@@ -15,7 +15,6 @@ function readCookie(req) {
 const cookieStr = (req, value, maxAge) =>
   `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Strict${isHttps(req) ? "; Secure" : ""}`;
 
-/** Server-side session: the browser only holds a random id, the data lives in Redis. */
 async function create(req, res, user) {
   const id = crypto.randomBytes(32).toString("hex");
   const data = { user, csrf: crypto.randomBytes(32).toString("hex"), at: Date.now() };
