@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sasha Creatives | GFX </title>
-<meta name="description" content="[Short description of your GFX services for search engines]">
+<meta name="description" content="Sasha Creatives: custom logos, posters, templates and gaming graphics for esports teams and brands.">
 <meta name="theme-color" content="#EE6DF7">
 <link rel="icon" type="image/png" href="images/brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,8 @@
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#home" class="logo" aria-label="Sasha Creatives home">
-      <img src="images/brand/mark.webp" alt="" width="46" height="34">
+    <a href="#home" class="logo" id="brandLogo" aria-label="Sasha Creatives home">
+      <img src="images/brand/mark-transparent.webp" alt="" width="46" height="34">
       <span>Sasha Creatives</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
@@ -25,7 +25,6 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" data-target="home">Home</a></li>
         <li><a href="#about" data-target="about">About Us</a></li>
-        <li><a href="#pricing" data-target="pricing">Pricing</a></li>
         <li><a href="#commission" data-target="commission">Commission</a></li>
         <li><a href="#contact" data-target="contact">Contact Us</a></li>
       </ul>
@@ -48,9 +47,9 @@
     </div>
 
     <div class="stage" aria-hidden="true">
-      <div class="back-card"><img src="images/portfolio/posters/poster-2.webp" alt=""></div>
+      <div class="back-card"><img src="images/portfolio/posters/poster-03.webp" alt=""></div>
       <div class="frame">
-        <div class="poster"><img src="images/portfolio/posters/poster-1.webp" alt=""></div>
+        <div class="poster"><img src="images/portfolio/posters/poster-08.webp" alt=""></div>
         <div class="sel"><i></i><i></i><i></i><i></i></div>
         <span class="size-tag">Sasha Jaworski</span>
         <div class="cursor">
@@ -93,15 +92,6 @@
     </div>
   </div>
 </section>
-<section class="section" id="pricing" data-nav="pricing">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Pricing</h2>
-      <p class="lead">This is where you can find our current pricing information. You can get discounts for bulk orders.</p>
-    </div>
-    <div class="pricing-grid" id="pricingGrid"></div>
-  </div>
-</section>
 <section class="section tint" id="commission" data-nav="commission">
   <div class="wrap">
     <div class="section-head">
@@ -140,10 +130,10 @@
     <ol class="steps" id="steps"></ol>
 
     <div class="comm-cta">
-      <a class="btn btn-primary" href="#contact">Message Us
+      <button class="btn btn-primary" type="button" data-open-message>Message Us
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <small>This site is for information only. Orders and payments are arranged directly with the designer.</small>
+      </button>
+      <small>This site is for information only. Orders are arranged directly with the designer.</small>
     </div>
   </div>
 </section>
@@ -154,7 +144,7 @@
         <h2>Contact Us</h2>
         <p>This is where you can get in touch with us about potential projects or collaborations.</p>
         <div class="contact-actions">
-          <a class="btn btn-primary" id="emailBtn" href="#">Message Us</a>
+          <button class="btn btn-primary" type="button" data-open-message>Message Us</button>
           <a class="btn btn-outline-light" href="#commission">Commission Info</a>
         </div>
       </div>
@@ -183,8 +173,53 @@
   </div>
 </dialog>
 
-
-
+<dialog id="msgModal" aria-labelledby="msgTitle">
+  <div class="m-card">
+    <button class="m-close" type="button" id="msgClose" aria-label="Close message form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="m-side">
+      <span class="m-badge">Sasha Creatives</span>
+      <h3 id="msgTitle">Let’s make something great.</h3>
+      <p>Tell us a little about yourself and your idea. We’ll reply straight to your Gmail.</p>
+      <ul>
+        <li>Custom logos &amp; posters</li>
+        <li>Templates &amp; more</li>
+        <li>Friendly, quick replies</li>
+      </ul>
+    </div>
+    <form class="m-form" id="msgForm" novalidate>
+      <div class="m-row">
+        <label for="mName">Name <b aria-hidden="true">*</b></label>
+        <input id="mName" name="name" type="text" autocomplete="name" placeholder="Your full name" maxlength="80" required>
+        <small class="m-err" data-for="mName"></small>
+      </div>
+      <div class="m-row">
+        <label for="mEmail">Gmail <b aria-hidden="true">*</b></label>
+        <input id="mEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="yourname@gmail.com" maxlength="120" required>
+        <small class="m-err" data-for="mEmail"></small>
+      </div>
+      <div class="m-row">
+        <label for="mType">Type of work <em>optional</em></label>
+        <select id="mType" name="type"></select>
+      </div>
+      <div class="m-row">
+        <label for="mMsg">Description <b aria-hidden="true">*</b></label>
+        <textarea id="mMsg" name="message" rows="4" maxlength="2000" placeholder="Explain what you’d like us to make: style, colors, text, deadline…" required></textarea>
+        <small class="m-err" data-for="mMsg"></small>
+      </div>
+      <input type="text" name="_honey" id="mHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+      <p class="m-status" id="msgStatus" role="status" aria-live="polite" hidden></p>
+      <button class="btn btn-primary m-send" type="submit" id="msgSend"><span>Send message</span></button>
+    </form>
+    <div class="m-done" id="msgDone" hidden>
+      <div class="m-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Message sent!</h3>
+      <p>Thank you. We received your message and will reply to your Gmail soon.</p>
+      <button class="btn btn-primary" type="button" id="msgDoneClose">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <script src="js/content.js"></script>
 <script src="js/script.js"></script>
