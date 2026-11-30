@@ -1,10 +1,10 @@
 
 window.SITE = {
 
-  email: "sashaacreatives@gmail.com",
+  email: "sashacreativess@gmail.com",
   facebook: "https://www.facebook.com/share/18Vfbof2Xj/?mibextid=wwXIfr",
   discord: "sashasoftgirl",
-  formEndpoint: "https://formsubmit.co/ajax/sashaacreatives@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/sashacreativess@gmail.com",
 
   categories: [
     {
