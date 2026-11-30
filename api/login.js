@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
     return H.json(res, 429, lockedBody, { "Retry-After": String(r.retryAfter) });
   }
 
-  await new Promise(ok => setTimeout(ok, 300));          // small delay slows guessing
+  await new Promise(ok => setTimeout(ok, 300));          
   await audit.write(req, "login_failed", user, ip);
   if (r.locked) {
     for (const s of r.scopes)
