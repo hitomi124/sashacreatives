@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="csrf-token" content="__CSRF__">
+<title>Dashboard | Sasha Creatives</title>
+<meta name="theme-color" content="#150E1A">
+<link rel="icon" type="image/png" href="images/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="js/theme.js"></script>
+<script src="js/auth.js"></script>
+</head>
+<body class="admin">
+<div class="shell">
+  <aside class="side" id="side" aria-label="Dashboard menu">
+    <div class="brand">
+      <img src="images/brand/mark-transparent.webp" alt="" width="46" height="34">
+      <div><b>Sasha Creatives</b><small>Owner dashboard</small></div>
+    </div>
+    <nav id="menu"></nav>
+    <div class="foot">
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" data-theme-toggle><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span class="ts-label">Dark mode</span><span class="ts-track" aria-hidden="true"></span></button>
+      <a href="index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>View website</a>
+      <button type="button" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9"/></svg>Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="burger" id="burger" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><h1 id="pageTitle">Overview</h1><p id="pageSub"></p></div>
+      <span class="pill"><i></i>Signed in as owner</span>
+    </div>
+
+    <section class="view" id="v-overview">
+      <div class="hello">
+        <div><h2 id="greet">Welcome back</h2><p>Here is a quick look at your portfolio and the easiest ways to reach your clients.</p></div>
+        <button class="btn" type="button" data-go="inbox">Open inbox &amp; setup</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card"><h3>Portfolio breakdown</h3><p class="hint">Works shown on your website, by category.</p><div class="bars" id="bars"></div></div>
+        <div class="card"><h3>Quick actions</h3><p class="hint">Jump straight to where clients reach you.</p><div class="quick" id="quick"></div></div>
+      </div>
+      <div class="card"><h3>Latest works</h3><p class="hint">A peek at what visitors see first.</p><div class="works" id="latest"></div></div>
+    </section>
+
+    <section class="view" id="v-portfolio" hidden></section>
+    <section class="view" id="v-commissions" hidden></section>
+
+    <section class="view" id="v-activity" hidden>
+      <div class="stats" id="auStats"></div>
+      <div class="card">
+        <div class="au-head">
+          <div><h3>Login activity</h3><p class="hint" id="auHint">Every sign-in, failed attempt, lockout and log-out.</p></div>
+          <select id="auFilter" aria-label="Filter activity">
+            <option value="all">All activity</option>
+            <option value="login_success">Successful sign-ins</option>
+            <option value="login_failed">Failed attempts</option>
+            <option value="locks">Lockouts &amp; blocked</option>
+            <option value="logout">Log-outs</option>
+          </select>
+        </div>
+        <div class="au-wrap"><table class="au-table"><thead><tr><th>When</th><th>Event</th><th>Username</th><th>IP address</th><th>Device</th></tr></thead><tbody id="auRows"></tbody></table></div>
+        <p class="hint" id="auEmpty" hidden>No activity recorded yet.</p>
+      </div>
+    </section>
+
+    <section class="view" id="v-inbox" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h3>How client messages reach you</h3>
+          <p class="hint">Everything sent through “Message Us” lands in your Gmail inbox. No app password is used.</p>
+          <ol class="steps-list">
+            <li><div><b>A visitor taps “Message Us”</b><br>They enter their name and Gmail, and optionally the type of work and a description.</div></li>
+            <li><div><b>The message is emailed to you</b><br>It arrives at <span id="mailTo"></span> with their details in a neat table.</div></li>
+            <li><div><b>You reply from Gmail</b><br>Hit reply to answer the client directly at the Gmail they gave.</div></li>
+          </ol>
+          <div class="note-box">Can’t find a message? Check your Spam and Promotions folders, especially for the very first one.</div>
+          <div style="margin-top:18px"><a class="btn btn-primary" id="openInbox" target="_blank" rel="noopener">Open Gmail inbox</a></div>
+        </div>
+        <div class="card">
+          <h3>Setup checklist</h3>
+          <p class="hint">Tick items off as you go. This is saved on this device.</p>
+          <div class="tasks" id="tasks"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="gallery" aria-label="Preview"><div class="g-head"><h3 id="gTitle"></h3><button class="g-close" id="gClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="g-body"><div class="g-single" style="min-height:300px"><img id="gImg" alt=""></div></div></dialog>
+<script src="js/content.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
