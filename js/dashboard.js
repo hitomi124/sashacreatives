@@ -23,7 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const commImgs = commissions.reduce((n, c) => n + c.images.length, 0);
   const tpl = cats.find(c => c.id === "templates");
 
-  /* ---------- navigation ---------- */
   const VIEWS = [
     { id: "overview",    label: "Overview",    icon: I.home, sub: () => new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) },
     { id: "portfolio",   label: "Portfolio",   icon: I.img,  sub: () => "Everything visitors see in your portfolio." },
@@ -56,7 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
     toast("Copied: " + txt);
   };
 
-  /* ---------- overview ---------- */
   const h = new Date().getHours();
   $("#greet").textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", Sasha";
   const stat = (ico, n, label) => `<div class="stat"><div class="ico">${ico}</div><b>${n}</b><span>${label}</span></div>`;
@@ -81,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
     qa(I.globe, "Live website", "See what clients see", "Open ↗", { tag: "a", a: `href="index.html" target="_blank" rel="noopener"` });
   document.addEventListener("click", e => { const c = e.target.closest("[data-copy]"); if (c) copy(c.dataset.copy); });
 
-  /* ---------- gallery preview ---------- */
   const gal = $("#gallery");
   const preview = (src, title) => { $("#gImg").src = src; $("#gImg").alt = title; $("#gTitle").textContent = title; gal.showModal(); };
   $("#gClose").addEventListener("click", () => gal.close());
@@ -94,14 +91,12 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#latest").innerHTML = latest.slice(0, 12).map(x => work(x.im, `${x.c.title} ${x.i + 1}`, x.c.fit)).join("") ||
     `<div class="empty"><div><b>No works yet</b>Add images in js/content.js.</div></div>`;
 
-  /* ---------- portfolio ---------- */
   $("#v-portfolio").innerHTML = cats.map(c => `
     <div class="sec-title"><h3>${esc(c.title)}</h3><span>${c.imgs.length ? c.imgs.length + " works" : "Coming soon"}</span></div>
     ${c.imgs.length
       ? `<div class="works" style="margin-bottom:30px">${c.imgs.map((im, i) => work(im, `${c.title} ${i + 1}`, c.fit)).join("")}</div>`
       : `<div class="empty" style="margin-bottom:30px"><div>${I.grid.replace("<svg", '<svg width="34" height="34"')}</div><div><b>${esc(c.title)} are on the way</b>Send your template pictures and they will appear here and on the website.</div></div>`}`).join("");
 
-  /* ---------- commissions ---------- */
   $("#v-commissions").innerHTML = `
     <div class="sec-title"><h3>${commissions.length} groups</h3><span>${commImgs} images in total</span></div>
     <div class="clients" style="margin-bottom:30px">${commissions.map(c => `
@@ -110,7 +105,6 @@ document.addEventListener("DOMContentLoaded", () => {
         <span><b>${esc(c.name)}</b><small>${c.images.length} image${c.images.length > 1 ? "s" : ""}</small></span>
       </button>`).join("")}</div>`;
 
-  /* ---------- inbox & setup ---------- */
   $("#mailTo").textContent = D.email;
   $("#openInbox").href = inbox;
   const TASKS = [
@@ -128,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem("sc_tasks", JSON.stringify(done)); } catch {}
   });
 
-  /* ---------- login activity (audit log) ---------- */
   const EV = {
     login_success: ["Signed in", "ok"], login_failed: ["Failed attempt", "warn"], login_blocked: ["Blocked (locked)", "bad"],
     account_locked: ["Account locked", "bad"], ip_locked: ["IP locked", "bad"], logout: ["Signed out", "info"]
@@ -167,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   $("#auFilter").addEventListener("change", renderActivity);
 
-  // open the page you were last on (kept only for this browser tab); the address bar stays clean
   let startView = "overview";
   try { startView = location.hash.slice(1) || sessionStorage.getItem("sc_view") || "overview"; } catch (e) {}
   try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
