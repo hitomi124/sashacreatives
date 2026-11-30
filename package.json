@@ -1,0 +1,5 @@
+{
+  "name": "sashacreatives",
+  "private": true,
+  "engines": { "node": ">=18" }
+}
